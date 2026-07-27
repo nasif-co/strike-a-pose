@@ -1,0 +1,420 @@
+/* Meyer reset */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+
+body {
+	line-height: 1;
+}
+
+ol, ul {
+	list-style: none;
+}
+
+blockquote, q {
+	quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+:root {
+    --primary: #339eff;
+    --secondary: #b3ff5b;
+    font-family: 'Bagel Fat One', cursive;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--secondary);
+}
+
+main {
+    border-radius: 5%;
+    border: 6px solid white;
+    rotate: -3deg;
+    overflow: hidden;
+}
+
+main.snap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background: white;
+    animation: snap 2s ease-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes snap {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.titlearea {
+    font-size: 6rem;
+    position: absolute;
+    left: 18vw;
+    top: 12vh;
+    z-index: 2;
+    color: var(--primary);
+    transform: translate(-50%, -50%) rotate(340deg);
+    line-height: 1.4ch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    --offset: 1.5ch;
+}
+
+.titlearea span {
+    flex-grow: 0;
+}
+
+.titlearea span:nth-child(1) {
+    rotate: -10deg;
+    margin-right: var(--offset);
+    animation: wiggle 6s ease-in-out infinite;
+    animation-delay: 8s;
+}
+
+.titlearea span:nth-child(2) {
+    margin-top: -0.2ch;
+    margin-bottom: 0.2ch;
+    margin-left: var(--offset);
+    rotate: 5deg;
+    animation: wiggle-alt 6.5s ease-in-out infinite;
+    animation-delay: 4s;
+}
+
+.posename {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.4rem 1.6rem 2rem 1.6rem;
+    border-radius: 10ch;
+    animation: wiggle 6s ease-in-out infinite;
+    scale: 0;
+    transition: 0.3s;
+}
+
+.posename.showing {
+    scale: 1;
+}
+
+@keyframes wiggle {
+    0% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+    10% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+    25% {
+        transform: translate(-0.125rem, 0.0625rem) rotate(-2deg);
+    }
+    35% {
+        transform: translate(-0.125rem, 0.0625rem) rotate(-2deg);
+    }
+    50% {
+        transform: translate(0.125rem, -0.0625rem) rotate(2deg);
+    }
+    60% {
+        transform: translate(0.125rem, -0.0625rem) rotate(2deg);
+    }
+    75% {
+        transform: translate(-0.0625rem, 0.0625rem) rotate(-1deg);
+    }
+    85% {
+        transform: translate(-0.0625rem, 0.0625rem) rotate(-1deg);
+    }
+    100% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+}
+
+@keyframes wiggle-alt {
+    0% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+    12% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+    27% {
+        transform: translate(0.1rem, -0.05rem) rotate(1.5deg);
+    }
+    39% {
+        transform: translate(0.1rem, -0.05rem) rotate(1.5deg);
+    }
+    54% {
+        transform: translate(-0.14rem, 0.08rem) rotate(-2.25deg);
+    }
+    66% {
+        transform: translate(-0.14rem, 0.08rem) rotate(-2.25deg);
+    }
+    81% {
+        transform: translate(0.06rem, 0.1rem) rotate(1deg);
+    }
+    92% {
+        transform: translate(0.06rem, 0.1rem) rotate(1deg);
+    }
+    100% {
+        transform: translate(0rem, 0rem) rotate(0deg);
+    }
+}
+
+
+
+.countdown {
+    font-size: 25rem;
+    position: absolute;
+    right: 3vh;
+    bottom: 2vh;
+    z-index: 2;
+    color: var(--primary);
+    animation: wiggle-alt 8s ease-in-out infinite;
+    scale: 0;
+    transition: 0.3s;
+}
+
+.countdown.showing {
+    scale: 1;
+}
+
+.gameover {
+    font-size: 6rem;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: left top;
+    z-index: 3;
+    background-color: var(--secondary);
+    color: var(--primary);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10ch;
+    cursor: pointer;
+    font-family: 'Bagel Fat One', cursive;
+    text-transform: uppercase;
+    scale: 0;
+    transition: 0.3s;
+}
+
+.gameover.showing {
+    scale: 1;
+}
+
+.gameover.showing:hover {
+    scale: 1.1;
+}
+
+div.score {
+    font-size: 8rem;
+    position: absolute;
+    left: 10vw;
+    bottom: 5vh;
+    z-index: 3;
+    color: white;
+    background-color: var(--primary);
+    scale: 0;
+    transition: 0.3s;
+    width: 3.5ch;
+    height: 3.5ch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    line-height: 0;
+}
+
+div.score::after{
+    font-size: 0.5em;
+    content: "%";
+}
+
+div.score.showing {
+    scale: 1;
+}
+
+.streak {
+    font-size: 5rem;
+    position: absolute;
+    right: 2.5vw;
+    top: 2.5vw;
+    z-index: 1;
+    width: 3.5ch;
+    height: 3.5ch;
+    background-color: white;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    scale: 0;
+    transition: 0.3s;
+    animation: wiggle 4s ease-in-out infinite;
+    animation-delay: 5s;
+}
+
+.streak.showing {
+    scale: 1;
+}
+
+.streak span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -0.15em;
+}
+
+.streak span::after {
+    content: "streak";
+    font-size: 0.35em;
+    margin-top: -0.2em;
+}
+
+.streak.showing {
+    scale: 1;
+}
+
+.model-url-toggle {
+    font-family: 'Bagel Fat One', cursive;
+    font-size: 1.6rem;
+    position: absolute;
+    text-transform: lowercase;
+    left: 2vh;
+    bottom: 2vh;
+    z-index: 4;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 30ch;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scale: 0;
+    transition: 0.3s;
+    padding: 0.1rem 1rem 0.5rem 1rem;
+}
+
+.model-url-toggle.showing {
+    scale: 1;
+}
+
+.model-url-toggle.showing:hover {
+    scale: 1.1;
+}
+
+.model-url-panel {
+    position: absolute;
+    left: 2vh;
+    bottom: 2vh;
+    z-index: 5;
+    background-color: white;
+    border: 4px solid var(--primary);
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scale: 0;
+    opacity: 0;
+    transform-origin: bottom left;
+    transition: 0.3s;
+    pointer-events: none;
+    width: min(80vw, 500px);
+}
+
+.model-url-panel.open {
+    scale: 1;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.model-url-panel label {
+    font-size: 3rem;
+    color: var(--primary);
+}
+
+.model-url-panel input {
+    font-family: 'Bagel Fat One', cursive;
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 1rem;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.model-url-panel .model-url-help {
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #7a7a7a;
+}
+
+.model-url-panel .model-url-help.error {
+    color: #fd7a09;
+}
+
+.model-url-panel button {
+    font-family: 'Bagel Fat One', cursive;
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 1rem;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.model-url-panel button:hover {
+    filter: brightness(1.1);
+}
+
+.model-url-panel button:disabled {
+    background-color: #c9c9c9;
+    cursor: not-allowed;
+    filter: none;
+}
